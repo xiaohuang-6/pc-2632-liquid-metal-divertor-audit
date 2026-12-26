@@ -115,3 +115,4 @@
 {"seq": 115, "summary": "Created At: 2026-12-25T16:02:52-08:00 Completed At: 2026-12-25T16:02:52-08:00 Created file.", "ts": "2026-12-26T00:02:52Z", "type": "GENERIC"}
 {"seq": 116, "tools": ["edit_file", "run_command"], "ts": "2026-12-26T00:02:52Z", "type": "PLANNER_RESPONSE"}
 {"seq": 117, "summary": "Created At: 2026-12-25T16:02:57-08:00 Completed At: 2026-12-25T16:03:05-08:00 Made 1 replacement in <SCRATCH>/physics-commons/gradeA/PC-2632/repo/log.md starting at line 29 (+3/-3 lines).", "ts": "2026-12-26T00:02:57Z", "type": "GENERIC"}
+{"seq": 118, "summary": "Revision 1: added 6 isolated one-change-at-a-time ablations (17 variants total), restated Theorem 1 cap bound (0.597 cont / 0.598 disc, not forcing 0.832), corrected Theorem 3.3 exact finite-B Hartmann dry-out (Ha propto h => h^3 as h->0 for all c_w)", "ts": "2026-12-26T08:48:00Z", "type": "REVISION_1"}

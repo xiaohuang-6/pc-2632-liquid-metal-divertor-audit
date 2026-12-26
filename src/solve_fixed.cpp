@@ -360,12 +360,14 @@ static AblOut run_ablation(int c, int rep, const string& variant, double gamma_s
 
     double f0 = 0.0;
     bool use_arrh = (variant == "arrhenius");
-    bool use_unclamped = (variant == "unclamped_exp" || variant == "shield_exp" || use_arrh || variant == "const_flux" || variant == "hartmann_insul" || variant == "hartmann_cond");
-    bool const_flux = (variant == "const_flux" || variant == "hartmann_insul" || variant == "hartmann_cond");
+    bool use_unclamped = (variant == "unclamped_exp" || variant == "unclamped_only_left" || variant == "shield_exp" || use_arrh || variant == "const_flux" || variant == "const_f0_only_unclamped_cc" || variant == "hartmann_insul" || variant == "hartmann_cond");
+    bool const_f0 = (variant == "const_f0_only_left" || variant == "const_f0_bulk_B1p1_left" || variant == "const_f0_only_unclamped_cc" || variant == "const_flux" || variant == "hartmann_insul" || variant == "hartmann_cond");
+    bool const_bulk_B = (variant == "bulk_B1p1_only_left" || variant == "const_f0_bulk_B1p1_left" || variant == "const_flux");
+    bool cell_center = !(variant == "orig_left_face" || variant == "const_f0_only_left" || variant == "bulk_B1p1_only_left" || variant == "const_f0_bulk_B1p1_left" || variant == "unclamped_only_left");
     bool hm_ins = (variant == "hartmann_insul");
     bool hm_cond = (variant == "hartmann_cond");
 
-    if (const_flux) {
+    if (const_f0) {
         f0 = drive / (1.0 + 1.1 * 1.1); // fixed at mean B=1.1, decoupled from B
     } else {
         f0 = flux_orig(1.0, B, drive);
@@ -384,7 +386,7 @@ static AblOut run_ablation(int c, int rep, const string& variant, double gamma_s
 
     D sp(N);
     for (int i = 0; i < N; i++) {
-        double x = (i + 0.5) * dx;
+        double x = cell_center ? (i + 0.5) * dx : i * dx;
         sp[i] = exp(-pow((x - 0.5) / 0.23, 2));
     }
     D h(N, 1.0), E(N, 0.2), f(N + 1), q(N + 1);
@@ -400,7 +402,7 @@ static AblOut run_ablation(int c, int rep, const string& variant, double gamma_s
             double fi;
             if (hm_ins) fi = flux_hartmann(h[i], B, drive_h, 0.0, false, 2.0);
             else if (hm_cond) fi = flux_hartmann(h[i], B, drive_h, 0.0, true, 2.0);
-            else if (const_flux) fi = flux_orig(h[i], 1.1, drive);
+            else if (const_bulk_B) fi = flux_orig(h[i], 1.1, drive);
             else fi = flux_orig(h[i], B, drive);
             f[i + 1] = fi;
             q[i + 1] = fi * E[i] / h[i];
@@ -600,7 +602,7 @@ int main(int argc, char** argv) {
         f << "]}\n";
     }
 
-    // 3. Controlled single-change physics ablations across 1,024 CRN replicates per case
+    // 3. Physics ablations across 1,024 CRN replicates per case (including isolated one-change-at-a-time variants)
     if (mode == "all" || mode == "ablation") {
         ofstream f(outdir + "/ablation.json");
         f << setprecision(17);
@@ -616,6 +618,12 @@ int main(int argc, char** argv) {
         write_summary_ablation(f, "const_flux", 0.0, 1024, false);
         write_summary_ablation(f, "hartmann_insul", 0.0, 1024, false);
         write_summary_ablation(f, "hartmann_cond", 0.0, 1024, false);
+        write_summary_ablation(f, "orig_left_face", 0.0, 1024, false);
+        write_summary_ablation(f, "const_f0_only_left", 0.0, 1024, false);
+        write_summary_ablation(f, "bulk_B1p1_only_left", 0.0, 1024, false);
+        write_summary_ablation(f, "const_f0_bulk_B1p1_left", 0.0, 1024, false);
+        write_summary_ablation(f, "unclamped_only_left", 0.0, 1024, false);
+        write_summary_ablation(f, "const_f0_only_unclamped_cc", 0.0, 1024, false);
         f << "]}\n";
     }
 

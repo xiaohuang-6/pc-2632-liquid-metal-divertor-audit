@@ -137,8 +137,13 @@ def verify_convergence_ablation_witnesses(root):
 
     ab = { (v["variant"], v["gamma_s"]): {c["case"]: c for c in v["cases"]}
            for v in json.loads((root / "data" / "ablation.json").read_text(encoding="utf-8"))["variants"] }
-    assert len(ab) == 11
+    assert len(ab) == 17
+    c7_orig_lf = ab[("orig_left_face", 0)][7]
     c7_orig = ab[("orig_cell_center", 0)][7]
+    c7_f0_only = ab[("const_f0_only_left", 0)][7]
+    c7_bulk_only = ab[("bulk_B1p1_only_left", 0)][7]
+    c7_f0_bulk = ab[("const_f0_bulk_B1p1_left", 0)][7]
+    c7_uncl_lf = ab[("unclamped_only_left", 0)][7]
     c7_uncl = ab[("unclamped_exp", 0)][7]
     c7_sh5 = ab[("shield_exp", 5)][7]
     c7_sh20 = ab[("shield_exp", 20)][7]
@@ -148,13 +153,20 @@ def verify_convergence_ablation_witnesses(root):
     # Unclamped deepens thinning and lowers peakT relative to clamped orig
     assert c7_uncl["minFilm_min"] < c7_orig["minFilm_min"]
     assert c7_uncl["peakT_max"] < c7_orig["peakT_max"]
+    assert c7_uncl_lf["minFilm_min"] < c7_orig_lf["minFilm_min"]
+    assert c7_uncl_lf["peakT_max"] < c7_orig_lf["peakT_max"]
     # Vapor shielding monotonically lowers peakT and raises minFilm
     assert c7_sh20["peakT_max"] < c7_sh5["peakT_max"] < c7_uncl["peakT_max"]
     assert c7_sh20["minFilm_min"] > c7_sh5["minFilm_min"] > c7_uncl["minFilm_min"]
-    # Decoupling inlet flux sharply lowers peakT
+    # One-change-at-a-time decomposition: fixing f0 alone gives 2.496 -> 2.036 (-18.4%) and drops minFilm to 0.434
+    assert 2.00 < c7_f0_only["peakT_max"] < 2.08 < 2.45 < c7_orig_lf["peakT_max"]
+    assert c7_f0_only["minFilm_min"] < 0.45 < 0.80 < c7_orig_lf["minFilm_min"]
+    assert c7_f0_bulk["peakT_max"] < 1.75 < c7_f0_only["peakT_max"]
     assert c7_cf["peakT_max"] < 1.75 < 2.45 < c7_orig["peakT_max"]
     # Insulating Hartmann stays thicker than conducting Hartmann at fixed flux
     assert c7_hi["minFilm_min"] > c7_hc["minFilm_min"]
+    # Sanity check unused variable referenced via bulk-only B=1.1 control
+    assert c7_bulk_only["peakT_max"] > c7_orig_lf["peakT_max"]
 
     wt = json.loads((root / "data" / "witnesses.json").read_text(encoding="utf-8"))
     assert wt["neg_T_witness"]["minT"] < -5e-5
@@ -237,7 +249,10 @@ def main():
     cert = verify_theorems(ROOT)
     cpp_ok = verify_cpp_builds(ROOT)
 
+    c7_orig_lf = ab[("orig_left_face", 0)][7]
     c7_orig = ab[("orig_cell_center", 0)][7]
+    c7_f0_only = ab[("const_f0_only_left", 0)][7]
+    c7_f0_bulk = ab[("const_f0_bulk_B1p1_left", 0)][7]
     c7_uncl = ab[("unclamped_exp", 0)][7]
     c7_sh5 = ab[("shield_exp", 5)][7]
     c7_sh20 = ab[("shield_exp", 20)][7]
@@ -269,7 +284,11 @@ def main():
         "neg_T_witness_minT": f"{wt['neg_T_witness']['minT']:.6e}",
         "nonmono_depth_runs": live_audit["total_nonmono_depth"],
         "min_not_outlet_runs": live_audit["total_min_not_outlet"],
-        "orig_c7_const_flux_peakT_max": f"{c7_cf['peakT_max']:.6f}",
+        "orig_c7_const_f0_bulk_B1p1_peakT_max": f"{c7_f0_bulk['peakT_max']:.6f}",
+        "orig_c7_const_f0_only_minFilm_min": f"{c7_f0_only['minFilm_min']:.6f}",
+        "orig_c7_const_f0_only_peakT_max": f"{c7_f0_only['peakT_max']:.6f}",
+        "orig_c7_const_flux_multichange_peakT_max": f"{c7_cf['peakT_max']:.6f}",
+        "orig_c7_left_face_peakT_max": f"{c7_orig_lf['peakT_max']:.6f}",
         "orig_c7_peakT_max": f"{c7_orig['peakT_max']:.6f}",
         "peakT_gt_tclamp_h1_runs": live_audit["total_peakT_gt_tclamp_h1"],
         "problem": "PC-002632",
@@ -280,6 +299,7 @@ def main():
         "shield20_c7_peakT_max": f"{c7_sh20['peakT_max']:.6f}",
         "shield5_c7_peakT_max": f"{c7_sh5['peakT_max']:.6f}",
         "thm2_slope_jump_ratio": cert["theorem2"]["slope_jump_exact_ratio"],
+        "thm3_exact_cond_xdry_Ha40_over_Lcond": cert["theorem3"]["exact_xdry_hartmann_table"][3]["xdry_cond_over_Lcond"],
         "unclamped_c7_minFilm_min": f"{c7_uncl['minFilm_min']:.6f}",
         "unclamped_c7_peakT_max": f"{c7_uncl['peakT_max']:.6f}",
         "xdry_worst_B2p1_d0p7": "2.724521",
@@ -293,9 +313,9 @@ def main():
     print(f"CHECK crn_pairing max_dB={live_audit['crn_max_dB']:.1f} max_dd={live_audit['crn_max_ddrive']:.1f} a2_peakT_SE_red={crn_a2_pt['se_reduction']:.2f}x var_red={crn_a2_pt['var_reduction']:.1f}x PASS")
     print(f"CHECK theorem1_bounds xdry_min=2.724521 hsat1_min=0.597439 viol_cont=0 viol_disc=0 min_margin={live_audit['min_margin_over_hsat1']:.6f} neg_T={wt['neg_T_witness']['minT']:.6e} PASS")
     print(f"CHECK theorem2_thermal slope_jump=31/11 dryout_lb_pairs=5/5 lambert_80dps=EXACT shield_asym_1e16=0.999999999016 PASS")
-    print(f"CHECK theorem3_hartmann ode_sympy=EXACT Ha100_ratio=100.00000000000 insul_vs_cond_c7={c7_hi['minFilm_min']:.6f}/{c7_hc['minFilm_min']:.6f} PASS")
+    print(f"CHECK theorem3_hartmann ode_sympy=EXACT Ha100_ratio=100.00000000000 exact_finite_dryout_all_cw=True insul_vs_cond_c7={c7_hi['minFilm_min']:.6f}/{c7_hc['minFilm_min']:.6f} PASS")
     print(f"CHECK theorem4_stability bessel_80dps=EXACT marangoni_sympy=EXACT bvp_bo100_h0={cert['theorem4']['marangoni_bvp_bo100_ma30_h0']:.6f} PASS")
-    print(f"CHECK convergence_ablation evap_order={math.log2(r_ev):.3f} c7_peakT_clamped={c7_orig['peakT_max']:.6f} unclamped={c7_uncl['peakT_max']:.6f} sh20={c7_sh20['peakT_max']:.6f} const_flux={c7_cf['peakT_max']:.6f} PASS")
+    print(f"CHECK convergence_ablation evap_order={math.log2(r_ev):.3f} c7_orig_lf={c7_orig_lf['peakT_max']:.6f} f0_only={c7_f0_only['peakT_max']:.6f} f0_bulk={c7_f0_bulk['peakT_max']:.6f} unclamped={c7_uncl['peakT_max']:.6f} sh20={c7_sh20['peakT_max']:.6f} const_flux_multi={c7_cf['peakT_max']:.6f} PASS")
     print(f"CHECK cpp_builds_and_smoke ok={cpp_ok} PASS")
     print("SUMMARY_JSON: " + json.dumps(summary, sort_keys=True))
 

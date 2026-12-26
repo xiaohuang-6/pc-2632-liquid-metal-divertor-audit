@@ -193,10 +193,44 @@
     "cond_flat_delta_rel_zero_N": "0.2823834197",
     "dryout_finite_dist": {
       "poiseuille_h3": true,
-      "insulating_hartmann_h2_over_B": true,
+      "insulating_hartmann_exact_Ha_prop_h": true,
+      "conducting_hartmann_exact_Ha_prop_h": true,
       "solve_cpp_h2_over_h_plus_B2": true,
-      "conducting_hartmann_h_over_B2": false
-    }
+      "fixed_large_Ha_approx_h_over_B2_only": false
+    },
+    "exact_small_h_asymptotic_all_cw": "f0 * h^3 / (3 * mu)",
+    "exact_xdry_hartmann_table": [
+      {
+        "Ha0": 1,
+        "xdry_cond_over_Lcond": "0.378664032946",
+        "xdry_insul_over_Lcond": "0.474474647071",
+        "xdry_cond_over_Lpois": "0.757328065893"
+      },
+      {
+        "Ha0": 5,
+        "xdry_cond_over_Lcond": "1.81895990133",
+        "xdry_insul_over_Lcond": "6.69782352596",
+        "xdry_cond_over_Lpois": "0.145516792106"
+      },
+      {
+        "Ha0": 10,
+        "xdry_cond_over_Lcond": "2.51209045519",
+        "xdry_insul_over_Lcond": "16.0042677656",
+        "xdry_cond_over_Lpois": "0.0502418091038"
+      },
+      {
+        "Ha0": 40,
+        "xdry_cond_over_Lcond": "3.89838481592",
+        "xdry_insul_over_Lcond": "74.6179733653",
+        "xdry_cond_over_Lpois": "0.0048729810199"
+      },
+      {
+        "Ha0": 100,
+        "xdry_cond_over_Lcond": "4.81467554779",
+        "xdry_insul_over_Lcond": "193.701682633",
+        "xdry_cond_over_Lpois": "0.000962935109558"
+      }
+    ]
   },
   "theorem4": {
     "bessel_j01": "2.404825557695772768621632",

@@ -223,6 +223,47 @@ def certify():
     # Verify exact identity f_ratio(cw=0) / f_ratio(cw=inf) == 1/G(Ha) == Ha/tanh(Ha)
     assert sp.simplify(f_ratio.subs(cw, 0) / (3 * (1 - G) / Ha**2) - 1 / G) == 0
 
+    # Verify exact h -> 0 behavior when Ha = kap * h is proportional to h (ANY finite B > 0, ANY cw >= 0 incl. oo):
+    kap = sp.symbols("kappa", positive=True)
+    f_cond_h = (f0s / (sig * Bs**2)) * hh * (1 - sp.tanh(kap * hh) / (kap * hh))
+    assert sp.simplify(sp.diff(f_cond_h, hh) - (f0s / (sig * Bs**2)) * sp.tanh(kap * hh) ** 2) == 0
+    assert sp.simplify(sp.limit(f_cond_h / hh**3, hh, 0) - f0s * kap**2 / (3 * sig * Bs**2)) == 0
+    assert sp.simplify((f0s * kap**2 / (3 * sig * Bs**2)).subs(kap, Bs * sp.sqrt(sig / mu)) - f0s / (3 * mu)) == 0
+    f_ins_h = (f0s / (sig * Bs**2)) * hh * (kap * hh / sp.tanh(kap * hh) - 1)
+    assert sp.simplify(sp.limit(f_ins_h / hh**3, hh, 0) - f0s * kap**2 / (3 * sig * Bs**2)) == 0
+
+    # Exact finite dry-out distances for conducting (cw=oo) and insulating (cw=0) Hartmann films with Ha(h) = Ha0 * (h/h0):
+    # Normalized by L_cond = f0 / (alpha * sigma * B^2):
+    #   x_dry_cond / L_cond = int_0^{Ha0} tanh(u)^2 / u du  (finite for ALL finite Ha0 > 0; ~ ln(Ha0) + C as Ha0 -> oo)
+    #   x_dry_ins  / L_cond = int_0^{Ha0} [2*u*coth(u) - u^2/sinh(u)^2 - 1] / u du  (~ 2*Ha0 - ln(Ha0) as Ha0 -> oo)
+    # Sanity-check insulating derivative symbolically:
+    d_ins = sp.simplify(sp.diff(hh * (kap * hh / sp.tanh(kap * hh) - 1), hh))
+    u_sym = sp.symbols("u", positive=True)
+    assert sp.simplify(d_ins.subs(kap * hh, u_sym) - (2 * u_sym / sp.tanh(u_sym) - u_sym**2 / sp.sinh(u_sym) ** 2 - 1)) == 0
+
+    def _ins_integrand(u):
+        if u < mp.mpf("1e-5"):
+            return u - (2 / mp.mpf(15)) * u**3
+        return (2 * u / mp.tanh(u) - (u / mp.sinh(u)) ** 2 - 1) / u
+
+    def _cond_integrand(u):
+        if u < mp.mpf("1e-5"):
+            return u - (2 / mp.mpf(3)) * u**3
+        return (mp.tanh(u) ** 2) / u
+
+    xdry_hartmann_table = []
+    for ha0_v in [1, 5, 10, 40, 100]:
+        ha0_m = mp.mpf(ha0_v)
+        xc = mp.quad(_cond_integrand, [0, min(ha0_m, mp.mpf(2)), ha0_m]) if ha0_m > 2 else mp.quad(_cond_integrand, [0, ha0_m])
+        xi = mp.quad(_ins_integrand, [0, min(ha0_m, mp.mpf(2)), ha0_m]) if ha0_m > 2 else mp.quad(_ins_integrand, [0, ha0_m])
+        assert mp.isfinite(xc) and mp.isfinite(xi) and xi > xc > 0
+        xdry_hartmann_table.append({
+            "Ha0": ha0_v,
+            "xdry_cond_over_Lcond": mp.nstr(xc, 12),
+            "xdry_insul_over_Lcond": mp.nstr(xi, 12),
+            "xdry_cond_over_Lpois": mp.nstr(xc / (ha0_m**2 / 2), 12),
+        })
+
     def arb_f_ratio(Hav, cwv):
         if Hav == 0:
             return arb(1)
@@ -269,10 +310,13 @@ def certify():
         "cond_flat_delta_rel_zero_N": mp.nstr(N_zero_cond, 10),
         "dryout_finite_dist": {
             "poiseuille_h3": True,
-            "insulating_hartmann_h2_over_B": True,
+            "insulating_hartmann_exact_Ha_prop_h": True,
+            "conducting_hartmann_exact_Ha_prop_h": True,
             "solve_cpp_h2_over_h_plus_B2": True,
-            "conducting_hartmann_h_over_B2": False,
+            "fixed_large_Ha_approx_h_over_B2_only": False,
         },
+        "exact_small_h_asymptotic_all_cw": "f0 * h^3 / (3 * mu)",
+        "exact_xdry_hartmann_table": xdry_hartmann_table,
     }
 
     # --- THEOREM 4: Rayleigh-Taylor, Kelvin-Helmholtz, Marangoni & Cassie-Baxter ---
