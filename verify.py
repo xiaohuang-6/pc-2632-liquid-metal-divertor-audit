@@ -137,7 +137,7 @@ def verify_convergence_ablation_witnesses(root):
 
     ab = { (v["variant"], v["gamma_s"]): {c["case"]: c for c in v["cases"]}
            for v in json.loads((root / "data" / "ablation.json").read_text(encoding="utf-8"))["variants"] }
-    assert len(ab) == 17
+    assert len(ab) == 21
     c7_orig_lf = ab[("orig_left_face", 0)][7]
     c7_orig = ab[("orig_cell_center", 0)][7]
     c7_f0_only = ab[("const_f0_only_left", 0)][7]
@@ -150,6 +150,10 @@ def verify_convergence_ablation_witnesses(root):
     c7_cf = ab[("const_flux", 0)][7]
     c7_hi = ab[("hartmann_insul", 0)][7]
     c7_hc = ab[("hartmann_cond", 0)][7]
+    c7_hi_u = ab[("hartmann_insul_unrescaled_f0B1p1", 0)][7]
+    c7_hc_u = ab[("hartmann_cond_unrescaled_f0B1p1", 0)][7]
+    c7_hi_s = ab[("hartmann_insul_self_f0", 0)][7]
+    c7_hc_s = ab[("hartmann_cond_self_f0", 0)][7]
     # Unclamped deepens thinning and lowers peakT relative to clamped orig
     assert c7_uncl["minFilm_min"] < c7_orig["minFilm_min"]
     assert c7_uncl["peakT_max"] < c7_orig["peakT_max"]
@@ -163,8 +167,10 @@ def verify_convergence_ablation_witnesses(root):
     assert c7_f0_only["minFilm_min"] < 0.45 < 0.80 < c7_orig_lf["minFilm_min"]
     assert c7_f0_bulk["peakT_max"] < 1.75 < c7_f0_only["peakT_max"]
     assert c7_cf["peakT_max"] < 1.75 < 2.45 < c7_orig["peakT_max"]
-    # Insulating Hartmann stays thicker than conducting Hartmann at fixed flux
+    # Insulating Hartmann stays thicker than conducting Hartmann (rescaled and unrescaled)
     assert c7_hi["minFilm_min"] > c7_hc["minFilm_min"]
+    assert 0.70 < c7_hi_u["minFilm_min"] < 0.78 and 0.32 < c7_hc_u["minFilm_min"] < 0.42
+    assert c7_hi_s["minFilm_min"] > 0.96 and c7_hc_s["minFilm_min"] < 0.15
     # Sanity check unused variable referenced via bulk-only B=1.1 control
     assert c7_bulk_only["peakT_max"] > c7_orig_lf["peakT_max"]
 
@@ -259,6 +265,10 @@ def main():
     c7_cf = ab[("const_flux", 0)][7]
     c7_hi = ab[("hartmann_insul", 0)][7]
     c7_hc = ab[("hartmann_cond", 0)][7]
+    c7_hi_u = ab[("hartmann_insul_unrescaled_f0B1p1", 0)][7]
+    c7_hc_u = ab[("hartmann_cond_unrescaled_f0B1p1", 0)][7]
+    c7_hi_s = ab[("hartmann_insul_self_f0", 0)][7]
+    c7_hc_s = ab[("hartmann_cond_self_f0", 0)][7]
     crn_a2_pt = live_audit["crn_pulse_contrasts"][2]["peakT"]
 
     summary = {
@@ -277,7 +287,11 @@ def main():
         "dryout_viol_cont": 0,
         "dryout_viol_disc": 0,
         "hartmann_c7_cond_minFilm_min": f"{c7_hc['minFilm_min']:.6f}",
+        "hartmann_c7_cond_self_f0_minFilm_min": f"{c7_hc_s['minFilm_min']:.6f}",
+        "hartmann_c7_cond_unrescaled_f0B1p1_minFilm_min": f"{c7_hc_u['minFilm_min']:.6f}",
         "hartmann_c7_insul_minFilm_min": f"{c7_hi['minFilm_min']:.6f}",
+        "hartmann_c7_insul_self_f0_minFilm_min": f"{c7_hi_s['minFilm_min']:.6f}",
+        "hartmann_c7_insul_unrescaled_f0B1p1_minFilm_min": f"{c7_hi_u['minFilm_min']:.6f}",
         "hsat1_cont_worst": "0.597439",
         "max_hout_minus_minFilm": f"{live_audit['max_hout_minus_minFilm']:.6f}",
         "min_margin_over_hsat1": f"{live_audit['min_margin_over_hsat1']:.6f}",
@@ -313,7 +327,7 @@ def main():
     print(f"CHECK crn_pairing max_dB={live_audit['crn_max_dB']:.1f} max_dd={live_audit['crn_max_ddrive']:.1f} a2_peakT_SE_red={crn_a2_pt['se_reduction']:.2f}x var_red={crn_a2_pt['var_reduction']:.1f}x PASS")
     print(f"CHECK theorem1_bounds xdry_min=2.724521 hsat1_min=0.597439 viol_cont=0 viol_disc=0 min_margin={live_audit['min_margin_over_hsat1']:.6f} neg_T={wt['neg_T_witness']['minT']:.6e} PASS")
     print(f"CHECK theorem2_thermal slope_jump=31/11 dryout_lb_pairs=5/5 lambert_80dps=EXACT shield_asym_1e16=0.999999999016 PASS")
-    print(f"CHECK theorem3_hartmann ode_sympy=EXACT Ha100_ratio=100.00000000000 exact_finite_dryout_all_cw=True insul_vs_cond_c7={c7_hi['minFilm_min']:.6f}/{c7_hc['minFilm_min']:.6f} PASS")
+    print(f"CHECK theorem3_hartmann ode_sympy=EXACT Ha100_ratio=100.00000000000 exact_finite_dryout_all_cw=True insul_vs_cond_c7={c7_hi['minFilm_min']:.6f}/{c7_hc['minFilm_min']:.6f} unresc_f0B1p1={c7_hi_u['minFilm_min']:.6f}/{c7_hc_u['minFilm_min']:.6f} self_f0={c7_hi_s['minFilm_min']:.6f}/{c7_hc_s['minFilm_min']:.6f} PASS")
     print(f"CHECK theorem4_stability bessel_80dps=EXACT marangoni_sympy=EXACT bvp_bo100_h0={cert['theorem4']['marangoni_bvp_bo100_ma30_h0']:.6f} PASS")
     print(f"CHECK convergence_ablation evap_order={math.log2(r_ev):.3f} c7_orig_lf={c7_orig_lf['peakT_max']:.6f} f0_only={c7_f0_only['peakT_max']:.6f} f0_bulk={c7_f0_bulk['peakT_max']:.6f} unclamped={c7_uncl['peakT_max']:.6f} sh20={c7_sh20['peakT_max']:.6f} const_flux_multi={c7_cf['peakT_max']:.6f} PASS")
     print(f"CHECK cpp_builds_and_smoke ok={cpp_ok} PASS")

@@ -360,27 +360,29 @@ static AblOut run_ablation(int c, int rep, const string& variant, double gamma_s
 
     double f0 = 0.0;
     bool use_arrh = (variant == "arrhenius");
-    bool use_unclamped = (variant == "unclamped_exp" || variant == "unclamped_only_left" || variant == "shield_exp" || use_arrh || variant == "const_flux" || variant == "const_f0_only_unclamped_cc" || variant == "hartmann_insul" || variant == "hartmann_cond");
-    bool const_f0 = (variant == "const_f0_only_left" || variant == "const_f0_bulk_B1p1_left" || variant == "const_f0_only_unclamped_cc" || variant == "const_flux" || variant == "hartmann_insul" || variant == "hartmann_cond");
+    bool hm_ins = (variant == "hartmann_insul" || variant == "hartmann_insul_unrescaled_f0B1p1" || variant == "hartmann_insul_self_f0");
+    bool hm_cond = (variant == "hartmann_cond" || variant == "hartmann_cond_unrescaled_f0B1p1" || variant == "hartmann_cond_self_f0");
+    bool hm_rescale = (variant == "hartmann_insul" || variant == "hartmann_cond");
+    bool hm_self_f0 = (variant == "hartmann_insul_self_f0" || variant == "hartmann_cond_self_f0");
+    bool use_unclamped = (variant == "unclamped_exp" || variant == "unclamped_only_left" || variant == "shield_exp" || use_arrh || variant == "const_flux" || variant == "const_f0_only_unclamped_cc" || hm_ins || hm_cond);
+    bool const_f0 = (variant == "const_f0_only_left" || variant == "const_f0_bulk_B1p1_left" || variant == "const_f0_only_unclamped_cc" || variant == "const_flux" || hm_rescale || variant == "hartmann_insul_unrescaled_f0B1p1" || variant == "hartmann_cond_unrescaled_f0B1p1");
     bool const_bulk_B = (variant == "bulk_B1p1_only_left" || variant == "const_f0_bulk_B1p1_left" || variant == "const_flux");
     bool cell_center = !(variant == "orig_left_face" || variant == "const_f0_only_left" || variant == "bulk_B1p1_only_left" || variant == "const_f0_bulk_B1p1_left" || variant == "unclamped_only_left");
-    bool hm_ins = (variant == "hartmann_insul");
-    bool hm_cond = (variant == "hartmann_cond");
 
-    if (const_f0) {
+    // Note: all Hartmann variants use Ha = 2*B*h (ha_scale = 2.0).
+    // Only hartmann_insul / hartmann_cond rescale drive_h so flux_hartmann(1.0, B, drive_h) == f0 (canceling B-dependence at h=1).
+    if (hm_self_f0) {
+        f0 = flux_hartmann(1.0, B, drive, 0.0, hm_cond, 2.0);
+    } else if (const_f0) {
         f0 = drive / (1.0 + 1.1 * 1.1); // fixed at mean B=1.1, decoupled from B
     } else {
         f0 = flux_orig(1.0, B, drive);
     }
     double q0 = 0.2 * f0;
 
-    // For constant-flux Hartmann: choose drive_h so flux_hartmann(1.0, B, drive_h) == f0!
     double drive_h = drive;
-    if (hm_ins) {
-        double unit = flux_hartmann(1.0, B, 1.0, 0.0, false, 2.0);
-        drive_h = f0 / unit;
-    } else if (hm_cond) {
-        double unit = flux_hartmann(1.0, B, 1.0, 0.0, true, 2.0);
+    if (hm_rescale) {
+        double unit = flux_hartmann(1.0, B, 1.0, 0.0, hm_cond, 2.0);
         drive_h = f0 / unit;
     }
 
@@ -624,6 +626,20 @@ int main(int argc, char** argv) {
         write_summary_ablation(f, "const_f0_bulk_B1p1_left", 0.0, 1024, false);
         write_summary_ablation(f, "unclamped_only_left", 0.0, 1024, false);
         write_summary_ablation(f, "const_f0_only_unclamped_cc", 0.0, 1024, false);
+        write_summary_ablation(f, "hartmann_insul_unrescaled_f0B1p1", 0.0, 1024, false);
+        write_summary_ablation(f, "hartmann_cond_unrescaled_f0B1p1", 0.0, 1024, false);
+        write_summary_ablation(f, "hartmann_insul_self_f0", 0.0, 1024, false);
+        write_summary_ablation(f, "hartmann_cond_self_f0", 0.0, 1024, false);
+        f << "]}\n";
+    }
+    if (mode == "ablation_r2") {
+        ofstream f(outdir + "/ablation_r2.json");
+        f << setprecision(17);
+        f << "{\"variants\":[";
+        write_summary_ablation(f, "hartmann_insul_unrescaled_f0B1p1", 0.0, 1024, true);
+        write_summary_ablation(f, "hartmann_cond_unrescaled_f0B1p1", 0.0, 1024, false);
+        write_summary_ablation(f, "hartmann_insul_self_f0", 0.0, 1024, false);
+        write_summary_ablation(f, "hartmann_cond_self_f0", 0.0, 1024, false);
         f << "]}\n";
     }
 
