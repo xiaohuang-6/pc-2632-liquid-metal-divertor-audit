@@ -1,0 +1,237 @@
+{
+  "precision_dps": 80,
+  "theorem1": {
+    "flux_identities_sympy": "EXACT",
+    "Phi_B_antiderivative_sympy": "EXACT",
+    "xdry_worst_B2p1_d0p7": "[2.72452100864033224896629170345 +/- 3.27e-30]",
+    "hsat1_cont_worst_B2p1_d0p7": "[0.597438831310362206655800441619 +/- 3.42e-31]",
+    "hsat1_disc96_worst_B2p1_d0p7": "[0.598455867357304039232822276301 +/- 1.26e-32]",
+    "disc_minus_cont_worst": "[0.0010170360469418325770 +/- 2.19e-23]",
+    "xdry_B0p1_d0p7": "[39.2365366871957468492586947991 +/- 1.61e-29]",
+    "hsat1_cont_B0p1_d0p7": "[0.866863867966886496336178519322 +/- 4.54e-31]",
+    "max_discrete_cfl_plus_evap": "[0.10570000000000000000 +/- 3e-25]",
+    "evap_at_T0": "[3.3689734995427335483e-5 +/- 1.81e-25]"
+  },
+  "theorem2": {
+    "lambert_checks": [
+      {
+        "Q": "0.2",
+        "T_eq": "0.3628844663671215567232573",
+        "abs_res": "2.63555e-82"
+      },
+      {
+        "Q": "0.5",
+        "T_eq": "0.8981638588546300219902328",
+        "abs_res": "0.0"
+      },
+      {
+        "Q": "0.85",
+        "T_eq": "1.406600397966675348280614",
+        "abs_res": "0.0"
+      },
+      {
+        "Q": "1.0",
+        "T_eq": "1.543232753491066623286523",
+        "abs_res": "0.0"
+      },
+      {
+        "Q": "1.0795",
+        "T_eq": "1.599126744348118781634519",
+        "abs_res": "2.10844e-81"
+      }
+    ],
+    "T_clamp_h1": "1.59914645471079819868704471523",
+    "Q_clamp_h1": "1.07953055009093900927787459338",
+    "slope_below_h1": "0.6451612903225806451612903",
+    "slope_above_h1": "1.818181818181818181818182",
+    "slope_jump_exact_ratio": "31/11",
+    "slope_jump_float": "2.818181818181818181818182",
+    "unclamped_Qdry_eq_lower_bound_B2p1_d0p7": "1.166653303241177265747374",
+    "unclamped_Tdry_eq_B2p1_d0p7": "1.650678665950182829001275",
+    "shield_exp_gamma5_asym": [
+      {
+        "Q0": "1e1",
+        "T_star": "1.9714812051438019295",
+        "T_asym": "2.0596634733096073355",
+        "T_star_minus_T_asym": "-0.08818226817",
+        "ratio_T_star_over_T_asym": "0.957186079518",
+        "evap_star": "0.643449751766",
+        "shield_factor_Q0_over_Qnet": "4.21724875883"
+      },
+      {
+        "Q0": "1e2",
+        "T_star": "2.2625799629720272068",
+        "T_asym": "2.2899219826090119039",
+        "T_star_minus_T_asym": "-0.02734201964",
+        "ratio_T_star_over_T_asym": "0.988059846648",
+        "evap_star": "2.75821146105",
+        "shield_factor_Q0_over_Qnet": "14.7910573052"
+      },
+      {
+        "Q0": "1e4",
+        "T_star": "2.7474021071839123292",
+        "T_asym": "2.7504390012078210407",
+        "T_star_minus_T_asym": "-0.003036894024",
+        "ratio_T_star_over_T_asym": "0.998895851163",
+        "evap_star": "31.1462287152",
+        "shield_factor_Q0_over_Qnet": "156.731143576"
+      },
+      {
+        "Q0": "1e8",
+        "T_star": "3.6714347840661311835",
+        "T_asym": "3.6714730384054393143",
+        "T_star_minus_T_asym": "-3.825433931e-5",
+        "ratio_T_star_over_T_asym": "0.999989580656",
+        "evap_star": "3161.6728638",
+        "shield_factor_Q0_over_Qnet": "15809.364319"
+      },
+      {
+        "Q0": "1e16",
+        "T_star": "5.5135411073734996343",
+        "T_asym": "5.5135411128006758615",
+        "T_star_minus_T_asym": "-5.427176227e-9",
+        "ratio_T_star_over_T_asym": "0.999999999016",
+        "evap_star": "31622775.7436",
+        "shield_factor_Q0_over_Qnet": "158113879.718"
+      }
+    ],
+    "arrhenius_Bv5p5_monotone_limit_T": "11.0",
+    "arrhenius_Bv5p5_monotone_limit_Q0_gamma5": "13.7662569939",
+    "shield_arrhenius_gamma5_points": [
+      {
+        "Q0": "1",
+        "T_star": "1.5123063045709818495",
+        "evap_star": "0.0262008175017",
+        "shield_factor": "1.13100408751"
+      },
+      {
+        "Q0": "2",
+        "T_star": "2.3486328251879787489",
+        "evap_star": "0.0767638090014",
+        "shield_factor": "1.38381904501"
+      },
+      {
+        "Q0": "5",
+        "T_star": "4.363202335994359033",
+        "evap_star": "0.166050628384",
+        "shield_factor": "1.83025314192"
+      },
+      {
+        "Q0": "10",
+        "T_star": "7.928024861777199009",
+        "evap_star": "0.217129603899",
+        "shield_factor": "2.08564801949"
+      }
+    ]
+  },
+  "theorem3": {
+    "ode_bc_mean_circuit_sympy": "EXACT",
+    "ha_to_0_ha2_coeff": "-(6*cw + 1)/(15*(cw + 1))",
+    "ha_table": [
+      {
+        "Ha": 0.1,
+        "f_ratio_cw0": "[0.99933396761969 +/- 1.70e-15]",
+        "f_ratio_cw1": "[0.99767228794320 +/- 2.51e-15]",
+        "f_ratio_cwinf": "[0.99601612513255 +/- 1.36e-15]",
+        "ratio_cw0_over_cwinf": "[1.0033311132254 +/- 1.05e-15]",
+        "Ha_coth_Ha": "[1.0033311132254 +/- 1.05e-15]"
+      },
+      {
+        "Ha": 1.0,
+        "f_ratio_cw0": "[0.93910585649799 +/- 3.92e-15]",
+        "f_ratio_cw1": "[0.81201169941968 +/- 3.85e-15]",
+        "f_ratio_cwinf": "[0.71521753213271 +/- 4.67e-15]",
+        "ratio_cw0_over_cwinf": "[1.3130352854993 +/- 3.14e-14]",
+        "Ha_coth_Ha": "[1.3130352854993 +/- 3.14e-14]"
+      },
+      {
+        "Ha": 5.0,
+        "f_ratio_cw0": "[0.48005448238921 +/- 1.63e-15]",
+        "f_ratio_cw1": "[0.16000605314076 +/- 2.22e-16]",
+        "f_ratio_cwinf": "[0.096002179097698 +/- 2.84e-16]",
+        "ratio_cw0_over_cwinf": "[5.0004540199101 +/- 3.13e-15]",
+        "Ha_coth_Ha": "[5.0004540199101 +/- 3.13e-15]"
+      },
+      {
+        "Ha": 10.0,
+        "f_ratio_cw0": "[0.27000000123669 +/- 2.18e-15]",
+        "f_ratio_cw1": "[0.049090909131791 +/- 4.77e-16]",
+        "f_ratio_cwinf": "[0.027000000012367 +/- 7.84e-17]",
+        "ratio_cw0_over_cwinf": "[10.000000041223 +/- 7.26e-14]",
+        "Ha_coth_Ha": "[10.000000041223 +/- 7.26e-14]"
+      },
+      {
+        "Ha": 40.0,
+        "f_ratio_cw0": "[0.073125000000000 +/- 1e-19]",
+        "f_ratio_cw1": "[0.0035670731707317 +/- 7.32e-18]",
+        "f_ratio_cwinf": "[0.0018281250000000 +/- 1e-21]",
+        "ratio_cw0_over_cwinf": "[40.000000000000 +/- 1e-17]",
+        "Ha_coth_Ha": "[40.000000000000 +/- 1e-17]"
+      },
+      {
+        "Ha": 100.0,
+        "f_ratio_cw0": "[0.029700000000000 +/- 3e-20]",
+        "f_ratio_cw1": "[0.00058811881188119 +/- 1.89e-18]",
+        "f_ratio_cwinf": "[0.00029700000000000 +/- 3e-22]",
+        "ratio_cw0_over_cwinf": "[100.00000000000 +/- 1e-16]",
+        "Ha_coth_Ha": "[100.00000000000 +/- 1e-16]"
+      },
+      {
+        "Ha": 130.0,
+        "f_ratio_cw0": "[0.022899408284024 +/- 3.32e-16]",
+        "f_ratio_cw1": "[0.00034960928677899 +/- 2.70e-18]",
+        "f_ratio_cwinf": "[0.00017614929449249 +/- 2.42e-19]",
+        "ratio_cw0_over_cwinf": "[130.00000000000 +/- 1e-16]",
+        "Ha_coth_Ha": "[130.00000000000 +/- 1e-16]"
+      }
+    ],
+    "gainsn_mu_Pa_s": "0.00189528",
+    "gainsn_Ha_per_T_2mm": "80.88614781",
+    "gainsn_Ha_at_0p5T_2mm": "40.44307391",
+    "gainsn_Ha_at_1p61T_2mm": "130.226698",
+    "mifilm_delta_rel_zero_N": "0.06127754301",
+    "cond_flat_delta_rel_zero_N": "0.2823834197",
+    "dryout_finite_dist": {
+      "poiseuille_h3": true,
+      "insulating_hartmann_h2_over_B": true,
+      "solve_cpp_h2_over_h_plus_B2": true,
+      "conducting_hartmann_h_over_B2": false
+    }
+  },
+  "theorem4": {
+    "bessel_j01": "2.404825557695772768621632",
+    "bessel_j11": "3.831705970207512315614436",
+    "gainsn_capillary_length_mm": "2.9233089008",
+    "gainsn_geff_crit_olmat_Rp15um_j01_ms2": "2154044.807",
+    "gainsn_geff_crit_olmat_Rp15um_j11_ms2": "5468546.717",
+    "gainsn_geff_crit_mifilm_R250um_j11_ms2": "19686.76818",
+    "gainsn_geff_crit_slot_10mm_ms2": "8.271225072",
+    "marangoni_hydrostatic_ode_sympy": "EXACT",
+    "marangoni_bvp_bo100_ma30_h0": 0.6411001218061286,
+    "marangoni_hydrostatic_exact_h0": 0.6324555320336759,
+    "marangoni_bvp_vs_hydrostatic_diff": 0.008644589772452749,
+    "marangoni_bvp_scan": [
+      {
+        "Bo_eff": 0.0,
+        "max_Ma_star_solved": 0.1,
+        "h_at_0": 0.7964410024913371,
+        "h_min": 0.7964410024913371
+      },
+      {
+        "Bo_eff": 1.0,
+        "max_Ma_star_solved": 0.6,
+        "h_at_0": 0.5419483455292797,
+        "h_min": 0.5419483455292797
+      },
+      {
+        "Bo_eff": 10.0,
+        "max_Ma_star_solved": 4.0,
+        "h_at_0": 0.5421307837498117,
+        "h_min": 0.5421307837498117
+      }
+    ],
+    "mifilm_cassie_baxter_fs0p08_deg": "30.97506673",
+    "mifilm_cassie_baxter_fs0p34_deg": "66.80178798",
+    "mifilm_eq1_written_Pc_Pa_sign_bug": "-1390.433825"
+  }
+}

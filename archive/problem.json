@@ -1,0 +1,77 @@
+{
+  "id": "PC-002632",
+  "no": 2632,
+  "title": "Stable liquid-metal divertor operation at fusion-plant heat loads",
+  "summary": "Can a liquid lithium or tin exhaust surface in a tokamak run steadily at power-plant heat loads while staying covered?",
+  "statement": "A tokamak divertor receives heat and particles from the edge of the plasma. A replenished liquid lithium or tin surface could carry away heat and heal local surface damage. Evaporation can also cool the incoming plasma, while currents in the conducting liquid interact with the confining magnetic field and can alter the flow and the area kept wet. For a specified liquid-metal divertor design, is there a sustained operating window at plant-relevant magnetic field and surface heat loads of order 10\u201320 MW per square metre, including transients? The window must maintain continuous liquid coverage and heat removal with tolerable substrate corrosion, plasma contamination and accumulation of tritium and impurities in the circulating liquid.",
+  "field": "plasma",
+  "sub": "fusion-plasmas",
+  "also": [
+    "materials",
+    "fluid_dynamics"
+  ],
+  "tags": [
+    "plasma\u2013material interaction",
+    "liquid metals",
+    "magnetohydrodynamics",
+    "divertor heat exhaust",
+    "wetting"
+  ],
+  "type": "construction",
+  "status": "partially_resolved",
+  "recently_solved": false,
+  "year": 2025,
+  "evidence": "E3",
+  "tier": "research_frontier",
+  "checked": "2026-12-05",
+  "sources": [
+    {
+      "venue": "U.S. Department of Energy",
+      "year": 2025,
+      "url": "https://www.energy.gov/sites/default/files/2025-10/fusion-s%26t-roadmap-101625.pdf?_sp=bc7a2c07-5153-453a-8052-23ea480e375f",
+      "role": "posed"
+    },
+    {
+      "title": "Power handling of a liquid-metal based CPS structure under high steady-state heat and particle fluxes",
+      "venue": "Nuclear Materials and Energy",
+      "year": 2017,
+      "url": "https://doi.org/10.1016/j.nme.2017.01.017",
+      "role": "progress"
+    },
+    {
+      "venue": "U.S. Department of Energy, Fusion Science and Technology Roadmap (June 2026)",
+      "year": 2026,
+      "url": "https://www.energy.gov/documents/fusion-science-and-technology-roadmap",
+      "role": "restated as open"
+    }
+  ],
+  "verification": "expert",
+  "needs_data": true,
+  "still_open": "For a specified liquid-metal divertor design, is there a sustained operating window at plant-relevant magnetic field and surface heat loads of order 10\u201320 MW per square metre, including transients?",
+  "still_open_source": {
+    "url": "https://www.energy.gov/documents/fusion-science-and-technology-roadmap",
+    "locator": "Part II, Core Challenge B, gap B4, p. 44"
+  },
+  "settled": [
+    {
+      "text": "Investigates lithium vapor shielding on a flowing limiter in EAST. The heat-flux reduction is measured at the scale and conditions of an experimental limiter.",
+      "url": "https://doi.org/10.1088/2058-6272/ac6650",
+      "locator": ""
+    },
+    {
+      "text": "Repeated short neutral-beam pulses on a tin-filled porous target expose dry-out, liquid leakage and particle ejection issues.",
+      "url": "https://link.springer.com/article/10.1007/s10894-023-00373-9",
+      "locator": ""
+    },
+    {
+      "text": "Combines short neutral-beam heat loads with transient laser loads on tin-wetted tungsten inserts under test-stand conditions.",
+      "url": "https://link.springer.com/article/10.1007/s10894-025-00474-7",
+      "locator": ""
+    },
+    {
+      "text": "A GaInSn surrogate covers a pre-filled microstructured substrate under transverse fields up to about 1.6 T. It isolates wetting and MHD without reactor plasma loading.",
+      "url": "https://arxiv.org/abs/2505.08512",
+      "locator": ""
+    }
+  ]
+}

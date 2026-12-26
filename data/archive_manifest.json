@@ -1,0 +1,69 @@
+{
+  "problem": "PC-002632",
+  "note": "Original Slurm submission script omitted to avoid cluster account/path metadata; production run parameters (128 OpenMP threads, RUNS=2048 per shard, array 0-3, deadline 3300 s, g++ -O3 -march=znver3 -std=c++17 -fopenmp) are documented in README.md.",
+  "files": [
+    {
+      "file": "archive/problem.json",
+      "original_name": "problem.json",
+      "original_bytes": 3744,
+      "original_sha256": "2b22b4a8172e691ce501d29515e7e260adc3964f6e9483ec542bf365ff53ac77",
+      "archived_bytes": 3744,
+      "archived_sha256": "2b22b4a8172e691ce501d29515e7e260adc3964f6e9483ec542bf365ff53ac77",
+      "compressed": false
+    },
+    {
+      "file": "archive/README.md",
+      "original_name": "README.md",
+      "original_bytes": 1329,
+      "original_sha256": "50e4bb957f77e4f167d2ab52f73607bc7f0e5acbd3c74a48ab3d6e33049a4ed0",
+      "archived_bytes": 1329,
+      "archived_sha256": "50e4bb957f77e4f167d2ab52f73607bc7f0e5acbd3c74a48ab3d6e33049a4ed0",
+      "compressed": false
+    },
+    {
+      "file": "archive/solve.cpp",
+      "original_name": "solve.cpp",
+      "original_bytes": 6004,
+      "original_sha256": "eb9117c3be7b989bfe373b042ef57ac9814f60a81a3755320133a23330f0ece7",
+      "archived_bytes": 6004,
+      "archived_sha256": "eb9117c3be7b989bfe373b042ef57ac9814f60a81a3755320133a23330f0ece7",
+      "compressed": false
+    },
+    {
+      "file": "archive/results_0.json.gz",
+      "original_name": "results_0.json",
+      "original_bytes": 2622491,
+      "original_sha256": "e6e727c936608db2604b81f2b8d1ed7f214fd189e5b5396a24f781c62a5b5f70",
+      "archived_bytes": 748129,
+      "archived_sha256": "87dedcf458bc3ec06d97c9d461e71904dc655196f00b152e7ec12cc4e78d554e",
+      "compressed": true
+    },
+    {
+      "file": "archive/results_1.json.gz",
+      "original_name": "results_1.json",
+      "original_bytes": 2619728,
+      "original_sha256": "80798cd740b7d723774567d98642b1967deba417f110b9e6aef014dacfd3d2d5",
+      "archived_bytes": 818664,
+      "archived_sha256": "177f80f3fecc20bfd575dc3fed69979f3ab804973654541425356b4985a71877",
+      "compressed": true
+    },
+    {
+      "file": "archive/results_2.json.gz",
+      "original_name": "results_2.json",
+      "original_bytes": 2622492,
+      "original_sha256": "1918e39d198e3f5d7a93f97a638fccbd220f10e4c4e08cd6eb8979c2a2d034f3",
+      "archived_bytes": 763929,
+      "archived_sha256": "bb5cafcd71677999ef3af0c5bfc865f798d336c2af12aadee0b45ae97aff0755",
+      "compressed": true
+    },
+    {
+      "file": "archive/results_3.json.gz",
+      "original_name": "results_3.json",
+      "original_bytes": 2618918,
+      "original_sha256": "b20e631fd91815ea7ac1c34fbda53f91128203c2c71a905f5a3f1d3457ac83a2",
+      "archived_bytes": 841687,
+      "archived_sha256": "6f4a04c5d2d99d0ebf73a2ebb57a81d7822cdda9e88ccc8ce546e091359687af",
+      "compressed": true
+    }
+  ]
+}
